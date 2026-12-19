@@ -1,0 +1,53 @@
+// [ai_queue1,demon_from_below]
+// ~npc_default_retaliate_ap;
+//
+[ai_queue3,demon_from_below]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+
+obj_add(npc_coord, dragonhide_black, 1, ^lootdrop_duration);
+
+[ai_applayer2,demon_from_below]
+if (%npc_action_delay > map_clock) {
+    return;
+}
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+if (npc_range(coord) > 1) {
+    ~demon_from_below_magic_attack;
+}
+npc_setmode(applayer2);
+// npc_sethuntmode(aggressive_melee);
+// npc_setmode(opplayer2);
+
+// [ai_opplayer2,demon_from_below]
+// if (%npc_action_delay > map_clock) {
+//     return;
+// }
+// if (~npc_check_notcombat = false) {
+//     npc_setmode(null);
+//     return;
+// }
+// if (~npc_check_notcombat_self = false) {
+//     return;
+// }
+// ~npc_meleeattack;
+// npc_sethuntmode(aggressive_melee);
+
+[proc,demon_from_below_random_attack]
+def_int $roll = random(2);
+if ($roll = 0) {
+    ~npc_meleeattack;
+} else {
+    ~demon_from_below_magic_attack;
+}
+
+[proc,demon_from_below_magic_attack]
+~npc_cast_spell_with_forced_max_hit(^fire_wave, 4, 35);
