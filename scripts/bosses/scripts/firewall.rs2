@@ -1,0 +1,12 @@
+[oploc1,demon_ruins_firewall]
+if(coordz(coord) > coordz(loc_coord)) {
+    ~clipped_telewalk(0, -2);
+} else {
+    ~clipped_telewalk(0, 1);
+}
+
+[oploc1,demon_ruins_ladder]
+~climb_ladder(0_51_60_23_42, true);
+
+[oploc1,demon_ruins_ladder_top]
+~climb_ladder(0_51_160_27_12, false);

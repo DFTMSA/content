@@ -1,0 +1,22 @@
+[demon_ruins_firewall]
+name=Fire Wall
+desc=A wall of magic fire.
+model=model_loc_715
+anim=firewall
+hasalpha=yes
+ambient=100
+contrast=100
+op1=Pass
+blockrange=yes
+
+[demon_ruins_ladder]
+name=Ladder
+desc=I can climb up this.
+model=model_loc_11
+op1=Climb-up
+
+[demon_ruins_ladder_top]
+name=Ladder
+desc=I hear some terrifying growls down there.
+model=model_loc_133
+op1=Climb-down
