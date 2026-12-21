@@ -1,0 +1,104 @@
+// if no one in room: despawn npcs
+[ai_timer,demon_duo]
+npc_say("npc int <tostring(%npc_int)>");
+switch_int(%npc_int) {
+    case 1 :
+        // phase 1
+        if (~playercount_coord_pair_table(demon_duo_boss_arena) = 0) {
+            ~demon_duo_end;
+        }
+        ~demon_duo_fight;
+    case 2 :
+        // phase 2
+    case 3 :
+        // end
+    case default :
+        //
+}
+
+
+[proc,demon_duo_start](player_uid $pid)
+if (npc_find(0_51_160_27_11, demon_duo, 10, 0) = false) {
+    return;
+}
+%npc_attacking_uid= $pid;
+%npc_int = 1;
+def_coord $coord1 = 0_51_160_25_24;
+def_coord $coord2 = 0_51_160_30_24;
+.npc_add($coord1, demon_from_below, 500);
+~demon_spawn_anim($coord1);
+// sound_synth(flames_of_zamorak, 0, 0);
+.npc_say("Foul human!");
+.%npc_attacking_uid = $pid;
+.npc_delay(2);
+.npc_setmode(opplayer2);
+
+.npc_add($coord2, demon_in_pain, 500);
+~demon_spawn_anim($coord2);
+// sound_synth(flames_of_zamorak, 0, 0);
+.npc_say("You dare trespass here?");
+.%npc_attacking_uid = $pid;
+.%npc_aggressive_player = $pid;
+.npc_delay(2);
+.npc_setmode(opplayer2);
+
+%npc_int2 = 0;
+
+
+[proc,demon_duo_end]
+if (npc_find(0_51_160_27_11, demon_duo, 10, 0) = false) {
+    return;
+}
+%npc_int = 0;
+npc_delay(2);
+if (.npc_find(0_51_160_27_32, demon_from_below, 40, 0) = true) {
+    .npc_say("Coward!");
+    .%npc_attacking_uid = null;
+    .npc_delay(2);
+    ~demon_spawn_anim(.npc_coord);
+    // sound_synth(flames_of_zamorak, 0, 0);
+    .npc_del;
+}
+if (.npc_find(0_51_160_27_32, demon_in_pain, 40, 0) = true) {
+    .npc_say("Flee like the weakling that you are!");
+    .%npc_attacking_uid = null;
+    .npc_delay(2);
+    ~demon_spawn_anim(.npc_coord);
+    // sound_synth(flames_of_zamorak, 0, 0);
+    .npc_del;
+}
+
+
+[proc,demon_duo_fight]
+npc_say("npc int2 = <tostring(%npc_int2)>");
+if (%npc_int2 = 0) {
+    ~demon_from_below_attack;
+        //check if player under demon1
+        //check distance
+} else {
+    //demon2 attack
+    ~demon_in_pain_attack;
+}
+if (npc_find(0_51_160_27_11, demon_duo, 10, 0) = false) {
+    return;
+}
+%npc_int2 = add(%npc_int2, 1);
+if (%npc_int2 >= 2) %npc_int2 = 0;
+
+
+[proc,demon_spawn_anim](coord $coord)
+spotanim_map(zamorak_flame, $coord, 0, 0);
+spotanim_map(zamorak_flame, movecoord($coord, 1, 0, 0), 0, 0);
+spotanim_map(zamorak_flame, movecoord($coord, 2, 0, 0), 0, 0);
+spotanim_map(zamorak_flame, movecoord($coord, 0, 0, 1), 0, 0);
+spotanim_map(zamorak_flame, movecoord($coord, 2, 0, 1), 0, 0);
+spotanim_map(zamorak_flame, movecoord($coord, 0, 0, 2), 0, 0);
+spotanim_map(zamorak_flame, movecoord($coord, 1, 0, 2), 0, 0);
+spotanim_map(zamorak_flame, movecoord($coord, 2, 0, 2), 0, 0);
+
+
+[proc,demon_duo_start_phase2](npc $npc)
+if (npc_find(0_51_160_27_32, $npc, 40, 0) = false) {
+    return;
+}
+npc_say("Brother, your power shall not go to waste!");

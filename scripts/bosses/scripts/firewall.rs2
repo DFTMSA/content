@@ -1,8 +1,10 @@
 [oploc1,demon_ruins_firewall]
 if(coordz(coord) > coordz(loc_coord)) {
     ~clipped_telewalk(0, -2);
+    ~demon_duo_end;
 } else {
     ~clipped_telewalk(0, 1);
+    ~demon_duo_start(uid);
 }
 
 [oploc1,demon_ruins_ladder]

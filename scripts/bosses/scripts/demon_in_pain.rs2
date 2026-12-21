@@ -1,64 +1,76 @@
-[ai_queue1,demon_in_pain]
-~npc_default_retaliate_ap;
-
-
+// [ai_queue1,demon_in_pain]
+// ~npc_default_retaliate_ap;
+//
+//
 [ai_queue3,demon_in_pain]
 gosub(npc_death);
 if (npc_findhero = ^false) {
     return;
 }
-
-obj_add(npc_coord, dragonhide_black, 1, ^lootdrop_duration);
-
-
-[ai_applayer2,demon_in_pain]
-if (%npc_action_delay > map_clock) {
+~demon_duo_start_phase2(demon_from_below);
+//
+//
+//
+// [ai_applayer2,demon_in_pain]
+// if (%npc_action_delay > map_clock) {
+//     return;
+// }
+// if (~npc_check_notcombat = false) {
+//     npc_setmode(null);
+//     return;
+// }
+// if (~npc_check_notcombat_self = false) {
+//     return;
+// }
+// if (npc_range(coord) > 1) {
+//     ~demon_in_pain_ranged_attack;
+//     npc_settimer(calc(npc_param(attackrate) + 2));
+// }
+// npc_sethuntmode(aggressive_melee);
+// npc_setmode(opplayer2);
+//
+//
+// [ai_opplayer2,demon_in_pain]
+// if (%npc_action_delay > map_clock) {
+//     return;
+// }
+// if (~npc_check_notcombat = false) {
+//     npc_setmode(null);
+//     return;
+// }
+// if (~npc_check_notcombat_self = false) {
+//     return;
+// }
+// ~demon_in_pain_random_attack;
+// npc_sethuntmode(king_dragon);
+//
+//
+// [ai_timer,demon_in_pain]
+// if (p_finduid(%npc_attacking_uid) = true) {
+//     if (npc_range(coord) > 1) npc_sethuntmode(king_dragon);
+// }
+//
+//
+[proc,demon_in_pain_attack]
+if (p_finduid(%npc_attacking_uid) = false) {
     return;
 }
-if (~npc_check_notcombat = false) {
-    npc_setmode(null);
+if (npc_find(0_51_160_27_32, demon_in_pain, 40, 0) = false) {
     return;
 }
-if (~npc_check_notcombat_self = false) {
-    return;
-}
+
 if (npc_range(coord) > 1) {
     ~demon_in_pain_ranged_attack;
-    npc_settimer(calc(npc_param(attackrate) + 2));
-}
-npc_sethuntmode(aggressive_melee);
-npc_setmode(opplayer2);
-
-
-[ai_opplayer2,demon_in_pain]
-if (%npc_action_delay > map_clock) {
-    return;
-}
-if (~npc_check_notcombat = false) {
-    npc_setmode(null);
-    return;
-}
-if (~npc_check_notcombat_self = false) {
-    return;
-}
-~demon_in_pain_random_attack;
-npc_sethuntmode(king_dragon);
-
-
-[ai_timer,demon_in_pain]
-if (p_finduid(%npc_attacking_uid) = true) {
-    if (npc_range(coord) > 1) npc_sethuntmode(king_dragon);
-}
-
-
-[proc,demon_in_pain_random_attack]
-def_int $roll = random(2);
-if ($roll = 0) {
-    npc_anim(demon_attack, 0);
-    ~npc_meleeattack;
 } else {
-    ~demon_in_pain_ranged_attack;
+    def_int $roll = random(2);
+    if ($roll = 0) {
+        npc_anim(demon_attack, 0);
+        ~npc_meleeattack;
+    } else {
+        ~demon_in_pain_ranged_attack;
+    }
 }
+
 
 [proc,demon_in_pain_ranged_attack]
 def_int $attack_roll = ~npc_ranged_attack_roll;

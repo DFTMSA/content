@@ -36,7 +36,7 @@ param=attack_sound,black_demon_attack
 param=defend_sound,black_demon_hit
 param=death_sound,black_demon_death
 param=death_drop,ashes
-huntmode=king_dragon
+huntmode=aggressive_melee
 huntrange=35
 
 [demon_in_pain]
@@ -78,5 +78,18 @@ param=proj_launch,black_tknife_launch
 param=proj_travel,black_tknife_travel
 param=proj_height,192
 param=death_drop,ashes
-huntmode=king_dragon
+huntmode=aggressive_melee
 huntrange=35
+
+[demon_duo]
+walkanim=spider_walk
+name=Spider
+minimap=no
+vislevel=hide
+model1=model_2996_npc
+wanderrange=1
+timer=3
+maxrange=1
+respawnrate=1
+hitpoints=255
+param=death_drop,null
