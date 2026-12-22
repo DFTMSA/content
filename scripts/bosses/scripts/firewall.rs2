@@ -4,7 +4,11 @@ if(coordz(coord) > coordz(loc_coord)) {
     ~demon_duo_end;
 } else {
     ~clipped_telewalk(0, 1);
-    ~demon_duo_start(uid);
+    if (getqueue(demon_duo_start) > 0) {
+        return;
+    } else {
+        queue(demon_duo_start, 10, 0);
+    }
 }
 
 [oploc1,demon_ruins_ladder]

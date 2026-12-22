@@ -1,0 +1,87 @@
+// [ai_queue1,demon_king]
+// ~npc_default_retaliate_ap;
+//
+//
+[ai_queue3,demon_king]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+
+// [ai_applayer2,demon_in_pain]
+// if (%npc_action_delay > map_clock) {
+//     return;
+// }
+// if (~npc_check_notcombat = false) {
+//     npc_setmode(null);
+//     return;
+// }
+// if (~npc_check_notcombat_self = false) {
+//     return;
+// }
+// if (npc_range(coord) > 1) {
+//     ~demon_in_pain_ranged_attack;
+//     npc_settimer(calc(npc_param(attackrate) + 2));
+// }
+// npc_sethuntmode(aggressive_melee);
+// npc_setmode(opplayer2);
+//
+//
+// [ai_opplayer2,demon_in_pain]
+// if (%npc_action_delay > map_clock) {
+//     return;
+// }
+// if (~npc_check_notcombat = false) {
+//     npc_setmode(null);
+//     return;
+// }
+// if (~npc_check_notcombat_self = false) {
+//     return;
+// }
+// ~demon_in_pain_random_attack;
+// npc_sethuntmode(king_dragon);
+//
+//
+// [ai_timer,demon_in_pain]
+// if (p_finduid(%npc_attacking_uid) = true) {
+//     if (npc_range(coord) > 1) npc_sethuntmode(king_dragon);
+// }
+//
+[ai_timer,demon_king]
+if (~playercount_coord_pair_table(demon_duo_boss_arena) = 0) {
+    ~demon_duo_end;
+}
+~demon_king_attack;
+
+
+[proc,demon_king_attack]
+if (p_finduid(%npc_attacking_uid) = false) {
+    return;
+}
+// if player under npc
+if (~player_under_demon(npc_coord, coord) = true) {
+    ~demon_spawn_anim(npc_coord);
+    def_int $damage = randominc(50);
+    $damage = min(stat(hitpoints), $damage);
+    ~damage_self($damage);
+    return;
+}
+
+if (npc_range(coord) > 1) {
+    if (random(2) = 0) {
+        ~demon_in_pain_ranged_attack;
+    } else {
+        ~npc_cast_spell_with_forced_max_hit(^fire_wave, npc_param(attackrate), 45);
+    }
+} else {
+    def_int $roll = random(3);
+    switch_int ($roll) {
+        case 0 :
+            npc_anim(demon_attack, 0);
+            ~npc_meleeattack;
+        case 1 :
+            ~demon_in_pain_ranged_attack;
+        case 2 :
+            ~npc_cast_spell_with_forced_max_hit(^fire_wave, npc_param(attackrate), 45);
+    }
+}

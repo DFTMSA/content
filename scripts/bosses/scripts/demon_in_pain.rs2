@@ -3,14 +3,13 @@
 //
 //
 [ai_queue3,demon_in_pain]
+if (%npc_int = 1) return;
 gosub(npc_death);
 if (npc_findhero = ^false) {
     return;
 }
 ~demon_duo_start_phase2(demon_from_below);
-//
-//
-//
+
 // [ai_applayer2,demon_in_pain]
 // if (%npc_action_delay > map_clock) {
 //     return;
@@ -50,12 +49,23 @@ if (npc_findhero = ^false) {
 //     if (npc_range(coord) > 1) npc_sethuntmode(king_dragon);
 // }
 //
-//
+[ai_timer,demon_in_pain]
+if (~playercount_coord_pair_table(demon_duo_boss_arena) = 0) {
+    ~demon_duo_end;
+}
+~demon_in_pain_attack;
+
+
 [proc,demon_in_pain_attack]
 if (p_finduid(%npc_attacking_uid) = false) {
     return;
 }
-if (npc_find(0_51_160_27_32, demon_in_pain, 40, 0) = false) {
+// if player under npc
+if (~player_under_demon(npc_coord, coord) = true) {
+    ~demon_spawn_anim(npc_coord);
+    def_int $damage = randominc(40);
+    $damage = min(stat(hitpoints), $damage);
+    ~damage_self($damage);
     return;
 }
 
