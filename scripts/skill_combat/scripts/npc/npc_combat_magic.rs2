@@ -34,10 +34,21 @@ if($defined_max_hit ! null) {
     $maxhit = db_getfield($spell_data, magic_spell_table:maxhit, 0);
 }
 
-if (~npc_player_hit_roll(^magic_style) = true & ~check_protect_prayer(^magic_style) = false) {
-    ~npc_spell_success($spell_data, $maxhit, $duration);
-    ~npc_stat_change_effect($spell_data);
-    ~npc_freeze_effect($spell_data);
+if (~npc_player_hit_roll(^magic_style) = true) {
+    if (~check_protect_prayer(^magic_style) = false) {
+        ~npc_spell_success($spell_data, $maxhit, $duration);
+        ~npc_stat_change_effect($spell_data);
+        ~npc_freeze_effect($spell_data);
+    } else{
+        if (npc_type = deacon_of_the_deep) {
+            mes("Your prayers cannot fully protect you!");
+            ~npc_spell_success($spell_data, calc($maxhit / 2), $duration);
+            ~npc_stat_change_effect($spell_data);
+            ~npc_freeze_effect($spell_data);
+        } else {
+            ~npc_spell_fail($spell_data, $duration);
+        }
+    }
 } else {
     ~npc_spell_fail($spell_data, $duration);
 }

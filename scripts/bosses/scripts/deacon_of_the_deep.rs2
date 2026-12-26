@@ -1,0 +1,70 @@
+[ai_spawn,deacon_of_the_deep]
+%npc_int = 0;
+
+[ai_queue1,deacon_of_the_deep] ~npc_default_retaliate_ap;
+[ai_applayer2,deacon_of_the_deep] ~deacon_of_the_deep_magic_attack;
+[ai_opplayer2,deacon_of_the_deep] ~deacon_of_the_deep_magic_attack;
+
+[proc,deacon_of_the_deep_magic_attack]
+if (%npc_int = 0) {
+    npc_say("You wish to join us in our ritual?");
+    npc_delay(2);
+    npc_say("Come then, shed your mortal form and rejoice.");
+    %npc_int = 1;
+}
+if (npc_stat(hitpoints) <= 900 & %npc_int = 1) {
+    npc_tele(0_47_45_34_28);
+    npc_say("If you will not rise, then you shall fall.");
+    %npc_int = 2;
+    return;
+}
+if (npc_stat(hitpoints) <= 600 & %npc_int = 2) {
+    npc_tele(0_47_45_24_42);
+    npc_say("Your soul is but a candle in the darkness. We shall snuff it out!");
+    %npc_int = 3;
+    return;
+}
+if (npc_stat(hitpoints) <= 300 & %npc_int = 3) {
+    npc_tele(0_47_45_24_42);
+    npc_say("Must you fight so hard to reduce all the world to mediocrity?");
+    %npc_int = 4;
+    return;
+}
+if (%npc_action_delay > map_clock) {
+    npc_setmode(applayer2);
+    return;
+}
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+~npc_cast_spell_with_forced_max_hit(^claws_of_guthix, 4, 50);
+npc_setmode(applayer2);
+
+
+[ai_queue3,deacon_of_the_deep]
+if (finduid(%npc_aggressive_player) = true) {
+    if_close;
+    queue(deacon_of_the_deep_defeat, 0, 0);
+    return;
+}
+
+[queue,deacon_of_the_deep_defeat]
+if(npc_finduid(%aggressive_npc) = true & npc_type = nezikchened) {
+    npc_sethuntmode(null);
+    npc_setmode(none);
+    npc_walk(npc_coord);
+    p_stopaction;
+    npc_say("*Cough* You think this is a victory? *cough*");
+    npc_delay(2);
+    npc_say("You live only because he has not noticed you.");
+    npc_delay(2);
+    npc_say("But soon his gaze will fall upon this world.");
+    npc_delay(2);
+    npc_say("And you will not be able to save them...");
+    npc_delay(2);
+    npc_queue(4, 0, 0);
+}

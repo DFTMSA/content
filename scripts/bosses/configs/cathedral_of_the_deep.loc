@@ -1,0 +1,21 @@
+[deep_cathedral_door]
+name=Large door
+desc=A large double door.
+model=model_loc_71
+op1=Open
+mirror=yes
+category=door_right_closed
+param=next_loc_stage,opencastledoor
+
+[deep_cathedral_altar]
+name=Altar
+desc=Formerly a shrine to Saradomin, now used to worship something else.
+model=model_loc_409
+width=2
+
+[deep_cathedral_organ]
+name=Church organ
+desc=With skill I can play this.
+model=model_loc_416
+width=4
+length=2

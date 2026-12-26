@@ -29,7 +29,7 @@ if (busy = true & %demonstart = 29)  { // in osrs dark wizards wont attack if pl
 if (stat_base(strength) <= stat(strength) & random(2) = 0) { // guessed
     ~npc_cast_spell(^weaken, 4);
 } else {
-    ~npc_cast_spell(^earth_strike, 4);
+    ~npc_cast_spell_with_forced_max_hit(^curse, 4, 12);
 }
 
 

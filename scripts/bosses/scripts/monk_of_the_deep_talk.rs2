@@ -1,0 +1,47 @@
+[opnpc1,monk_of_the_deep_talk]
+~chatnpc("<p,quiz>Welcome, traveler. How can I help you?");
+def_int $option = ~p_choice3("Are you the only monk around here?", 1, "Can I enter the church?", 2, "Just looking around.", 3);
+switch_int ($option) {
+    case 1 :
+        ~chatplayer("<p,quiz>Are you the only monk around here?");
+        ~chatnpc("<p,neutral>No, my fellow brothers are all in the church. I was ordered to stand guard at the door. We don't want anyone to interrupt the ritual, you see.");
+        @monk_talk_ritual;
+    case 2 :
+        ~chatplayer("<p,quiz>Can I enter the church?");
+        ~chatnpc("<p,neutral>Unfortunately, that is not possible at the time. I was ordered to stand guard at the door. My fellow brothers are performing an important ritual, you see.");
+        @monk_talk_ritual;
+    case 3 :
+        ~chatplayer("<p,neutral>Just looking around.");
+        ~chatnpc("<p,neutral>Feel free to walk around our abbey, but please refrain from interrupting my fellow monks in the church.");
+}
+
+[label,monk_talk_ritual]
+def_int $option = ~p_choice2("What kind of ritual?", 1, "I won't bother them then.", 2);
+switch_int ($option) {
+    case 1 :
+        ~chatplayer("<p,quiz>What kind of ritual?");
+        ~chatnpc("<p,happy>My fellow brothers will sing an ancient song described in the old texts that Deacon Matthias discovered.");
+        ~chatnpc("<p,happy>It's beautiful, really, the song. Just notes, sung together in a strange harmony.");
+        ~chatnpc("<p,happy>To think how such a beautiful song could pierce the heavens itself and bring us our salvation.");
+        ~chatnpc("<p,happy>Ah, how much I would like to witness such a great moment myself.");
+        ~chatnpc("<p,sad>Unfortunately, I am stuck with guard duty.");
+        @monk_talk_door;
+    case 2 :
+        ~chatplayer("<p,quiz>I won't bother them then.");
+        ~chatnpc("<p,neutral>Your kindness is appreciated. Blessings be upon you.");
+}
+
+
+[label,monk_talk_door]
+def_int $option = ~p_choice2("If you let me in, I can tell you how it was.", 1, "I won't bother them then.", 2);
+switch_int ($option) {
+    case 1 :
+        ~chatnpc("<p,happy>Yes! Would you do that for me?");
+        ~chatnpc("<p,happy>Count yourself blessed, my friend. You have no idea how much I would like to be in your place.");
+        ~chatnpc("<p,happy>To be present, as his gaze is turned upon this world.");
+        ~chatnpc("<p,happy>To be one of the first, blessed by his black radiance.");
+        ~chatnpc("<p,happy>Go on in then. You can tell me all about it afterwards.");
+    case 2 :
+        ~chatplayer("<p,quiz>I won't bother them then.");
+        ~chatnpc("<p,neutral>Your kindness is appreciated. Blessings be upon you.");
+}
