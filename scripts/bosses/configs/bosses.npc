@@ -160,13 +160,11 @@ defence=60
 magic=1
 param=damagetype,^crush_style
 
-
 [monk_of_the_deep_melee]
 name=Monk of the deep
 desc=A monk corrupted by darkness.
 walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r
 readyanim=human_ready
-blockwalk=all
 op2=Attack
 vislevel=99
 recol1s=2340
@@ -198,13 +196,17 @@ param=damagetype,^crush_style
 huntmode=aggressive_melee
 attackrange=1
 huntrange=35
+param=stabdefence,15
+param=slashdefence,16
+param=crushdefence,7
+param=magicdefence,200
+param=rangedefence,100
 
 [monk_of_the_deep_magic]
 name=Monk of the deep
 desc=A monk corrupted by darkness.
 walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r
 readyanim=human_ready
-blockwalk=all
 op2=Attack
 vislevel=83
 recol1s=2340
@@ -236,6 +238,11 @@ param=damagetype,^crush_style
 huntmode=aggressive_ranged
 attackrange=15
 huntrange=35
+param=stabdefence,0
+param=slashdefence,0
+param=crushdefence,0
+param=magicdefence,200
+param=rangedefence,100
 
 [deacon_of_the_deep]
 name=Deacon of the deep
@@ -274,3 +281,8 @@ param=damagetype,^crush_style
 huntmode=aggressive_ranged
 attackrange=15
 huntrange=35
+param=stabdefence,0
+param=slashdefence,0
+param=crushdefence,0
+param=magicdefence,500
+param=rangedefence,400

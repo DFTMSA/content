@@ -7,26 +7,36 @@
 
 [proc,deacon_of_the_deep_magic_attack]
 if (%npc_int = 0) {
+    npc_delay(2);
     npc_say("You wish to join us in our ritual?");
     npc_delay(2);
     npc_say("Come then, shed your mortal form and rejoice.");
     %npc_int = 1;
 }
 if (npc_stat(hitpoints) <= 900 & %npc_int = 1) {
-    npc_tele(0_47_45_34_28);
     npc_say("If you will not rise, then you shall fall.");
+    npc_delay(2);
+    spotanim_map(smokepuff, npc_coord, 0, 0);
+    sound_synth(smokepuff, 0, 0);
+    npc_tele(0_47_45_35_29);
     %npc_int = 2;
     return;
 }
 if (npc_stat(hitpoints) <= 600 & %npc_int = 2) {
-    npc_tele(0_47_45_24_42);
+    spotanim_map(smokepuff, npc_coord, 0, 0);
     npc_say("Your soul is but a candle in the darkness. We shall snuff it out!");
+    npc_delay(2);
+    sound_synth(smokepuff, 0, 0);
+    npc_tele(0_47_45_29_35);
     %npc_int = 3;
     return;
 }
 if (npc_stat(hitpoints) <= 300 & %npc_int = 3) {
-    npc_tele(0_47_45_24_42);
+    spotanim_map(smokepuff, npc_coord, 0, 0);
     npc_say("Must you fight so hard to reduce all the world to mediocrity?");
+    npc_delay(2);
+    sound_synth(smokepuff, 0, 0);
+    npc_tele(0_47_45_32_40);
     %npc_int = 4;
     return;
 }
@@ -47,24 +57,26 @@ npc_setmode(applayer2);
 
 [ai_queue3,deacon_of_the_deep]
 if (finduid(%npc_aggressive_player) = true) {
-    if_close;
     queue(deacon_of_the_deep_defeat, 0, 0);
     return;
 }
 
 [queue,deacon_of_the_deep_defeat]
-if(npc_finduid(%aggressive_npc) = true & npc_type = nezikchened) {
+if(npc_finduid(%aggressive_npc) = true & npc_type = deacon_of_the_deep) {
     npc_sethuntmode(null);
     npc_setmode(none);
-    npc_walk(npc_coord);
     p_stopaction;
     npc_say("*Cough* You think this is a victory? *cough*");
-    npc_delay(2);
+    p_delay(3);
     npc_say("You live only because he has not noticed you.");
-    npc_delay(2);
+    p_delay(3);
     npc_say("But soon his gaze will fall upon this world.");
-    npc_delay(2);
+    p_delay(3);
     npc_say("And you will not be able to save them...");
-    npc_delay(2);
-    npc_queue(4, 0, 0);
+    p_delay(3);
+    gosub(npc_death);
+    if (%deacon = ^deacon_cathedral_door) %deacon = ^deacon_defeated;
+    if (npc_findhero = ^false) {
+        return;
+    }
 }

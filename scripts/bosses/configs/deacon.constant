@@ -1,0 +1,5 @@
+^deacon_not_started = 0
+^deacon_started = 1
+^deacon_cathedral_door = 2
+^deacon_defeated = 3
+^deacon_completed = 4

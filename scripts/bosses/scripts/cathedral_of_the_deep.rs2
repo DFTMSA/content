@@ -1,0 +1,13 @@
+[oploc1,deep_cathedral_door]
+if (coordz(coord) < coordz(loc_coord)) {
+    if (%deacon < ^deacon_cathedral_door) {
+        if (npc_find(coord, monk_of_the_deep_talk, 10, 0) = true) {
+            p_opnpc(1);
+        }
+    } else {
+        @open_deep_cathedral_door;
+    }
+} else {
+    mes("The door won't budge.");
+}
+
